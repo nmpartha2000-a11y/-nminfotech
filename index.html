@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NM Infotech</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+body{margin:0;background:#040a1a;font-family:Arial,sans-serif}
+.nm-scene{max-width:640px;margin:0 auto;perspective:1200px;background:#040a1a;padding:2rem 1rem;overflow:hidden;position:relative;color:#eaf2ff}
+.nm-stage{transform-style:preserve-3d;transition:transform .1s ease-out}
+.nm-logo{text-align:center;font-size:clamp(28px,8vw,52px);font-weight:500;color:#5ad1ff;letter-spacing:1px;transform-style:preserve-3d;margin-bottom:.25rem;
+text-shadow:0 1px 0 #3aa7e0,0 2px 0 #2f8fc4,0 3px 0 #2577a8,0 4px 0 #1c5f8c,0 5px 0 #124870,0 6px 0 #093154,0 18px 24px rgba(0,0,0,.6),0 0 24px rgba(90,209,255,.5)}
+.nm-sub{text-align:center;color:#9fc3e8;font-size:13px;margin-bottom:1.5rem}
+.nm-float{position:absolute;border-radius:8px;transform-style:preserve-3d;opacity:.5}
+.laptop-wrap{display:flex;justify-content:center;margin:2rem 0;perspective:900px}
+.laptop{width:200px;height:130px;position:relative;transform-style:preserve-3d;animation:spin 10s linear infinite}
+.lp-face{position:absolute;inset:0;border-radius:6px}
+.lp-screen{background:linear-gradient(180deg,#0c2744,#082036);border:2px solid #4fc3ff;box-shadow:inset 0 0 20px rgba(79,195,255,.5),0 0 30px rgba(79,195,255,.35)}
+.lp-screen-glow{position:absolute;inset:10px;background:#5ad1ff;opacity:.15;border-radius:3px}
+.lp-base{position:absolute;width:200px;height:130px;background:linear-gradient(180deg,#0e3356,#061a30);transform:rotateX(-90deg) translateZ(65px);border-radius:6px;border:2px solid #4fc3ff}
+.lp-side{position:absolute;width:130px;height:14px;background:#0a2b4a;transform:rotateY(90deg) translateZ(100px) translateX(-58px);border:1px solid #4fc3ff}
+.lp-bottom{transform:translateZ(-10px);background:#071f38;border:2px solid #2c6b94}
+@keyframes spin{from{transform:rotateY(0) rotateX(8deg)}to{transform:rotateY(360deg) rotateX(8deg)}}
+.nm-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:2rem 0;perspective:800px}
+.nm-card{height:110px;position:relative;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.nm-card:hover,.nm-card:focus-visible{transform:rotateY(180deg) translateZ(10px)}
+.nm-face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;border:1px solid #2f6690}
+.nm-front{background:linear-gradient(145deg,#103259,#07192e);box-shadow:0 10px 0 #06162a,0 18px 30px rgba(0,0,0,.5)}
+.nm-front i{font-size:22px;color:#5ad1ff}
+.nm-front span{font-size:13px;font-weight:500;color:#eaf2ff}
+.nm-back{background:linear-gradient(145deg,#1a4a78,#0c2b4a);transform:rotateY(180deg);font-size:12px;color:#bfe2ff;box-shadow:0 10px 0 #06162a}
+.nm-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:1.5rem 0}
+.nm-why div{background:rgba(90,209,255,.08);border:1px solid rgba(90,209,255,.25);border-radius:10px;padding:10px;font-size:12px;color:#cde6ff;display:flex;gap:6px;align-items:flex-start}
+.nm-why i{color:#5ad1ff;font-size:15px;margin-top:1px}
+.nm-contact{background:rgba(255,255,255,.03);border:1px solid rgba(90,209,255,.25);border-radius:14px;padding:1.25rem;margin-top:1.5rem;text-align:center}
+.nm-contact p{margin:4px 0;font-size:13px;color:#bcd9f5}
+.nm-call{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:14px 28px;border-radius:50px;border:none;background:linear-gradient(180deg,#36d1ff,#0e7bb8);color:#01233a;font-weight:500;font-size:15px;box-shadow:0 6px 0 #075277,0 14px 24px rgba(13,123,184,.5);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="nm-scene" id="nmScene">
+  <div class="nm-float" style="width:70px;height:70px;background:#0e3a63;top:10px;left:8px;transform:translateZ(-80px) rotate(12deg)"></div>
+  <div class="nm-float" style="width:50px;height:50px;background:#154a7a;bottom:30px;right:14px;transform:translateZ(-60px) rotate(-10deg)"></div>
+  <div class="nm-stage" id="nmStage">
+    <div class="nm-logo">NM Infotech</div>
+    <div class="nm-sub">laptop sales &amp; service &middot; Dinhata, Cooch Behar</div>
+    <div class="laptop-wrap">
+      <div class="laptop">
+        <div class="lp-face lp-screen"><div class="lp-screen-glow"></div></div>
+        <div class="lp-base"></div>
+        <div class="lp-side"></div>
+        <div class="lp-face lp-bottom"></div>
+      </div>
+    </div>
+    <div class="nm-cards">
+      <div class="nm-card" tabindex="0"><div class="nm-face nm-front"><i class="ti ti-device-laptop"></i><span>Laptop sales</span></div><div class="nm-face nm-back">New &amp; refurbished laptops, all budgets</div></div>
+      <div class="nm-card" tabindex="0"><div class="nm-face nm-front"><i class="ti ti-tool"></i><span>Repair</span></div><div class="nm-face nm-back">Screen, keyboard, hinge &amp; hardware fixes</div></div>
+      <div class="nm-card" tabindex="0"><div class="nm-face nm-front"><i class="ti ti-settings-code"></i><span>Software</span></div><div class="nm-face nm-back">OS install, drivers, virus removal</div></div>
+      <div class="nm-card" tabindex="0"><div class="nm-face nm-front"><i class="ti ti-cpu"></i><span>Upgrades</span></div><div class="nm-face nm-back">RAM, SSD &amp; battery upgrades</div></div>
+      <div class="nm-card" style="grid-column:span 2" tabindex="0"><div class="nm-face nm-front"><i class="ti ti-calendar-check"></i><span>Annual service plan</span></div><div class="nm-face nm-back">Yearly cleaning &amp; checkup packages</div></div>
+    </div>
+    <div class="nm-why">
+      <div><i class="ti ti-map-pin"></i>Local Dinhata shop, quick turnaround</div>
+      <div><i class="ti ti-shield-check"></i>Genuine parts &amp; honest pricing</div>
+      <div><i class="ti ti-clock-hour-4"></i>Fast repair service</div>
+      <div><i class="ti ti-users"></i>Trusted by local customers</div>
+    </div>
+    <div class="nm-contact">
+      <p>Dinhata Balrampur Road, Ward No. 11, Dinhata, Cooch Behar, West Bengal</p>
+      <p>Phone: 9734414141</p>
+      <a href="tel:9734414141"><button class="nm-call">Call now</button></a>
+    </div>
+  </div>
+</div>
+<script>
+var scene=document.getElementById('nmScene'),stage=document.getElementById('nmStage');
+scene.addEventListener('mousemove',function(e){var r=scene.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;stage.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)';});
+scene.addEventListener('mouseleave',function(){stage.style.transform='';});
+</script>
+</body>
+</html>
